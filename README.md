@@ -4,6 +4,15 @@ A **chat-first, API-free** experiment for AI-assisted debugging.
 
 ChatGPT works on one bug at a time, GitHub records each hypothesis and patch, and Python's standard library grades reproducible cases. **No model API key, paid model calls, or autonomous agent is required.**
 
+## 成果摘要（給對外讀者）
+
+這個專案不用付費模型 API，而是用「聊天模型修一個 bug、GitHub 記錄假設與 patch、Python 標準函式庫以可重現案例評分」的方式，量測 AI 輔助除錯的正確性與可追溯性。目前要點：
+
+- **可重現評分**：baseline / reference / attempt 皆可離線重跑，`--require-all-pass` 可讓 CI 擋下未修好的修復；比較工具會列出修好、退步與「仍失敗但錯誤改變」的案例，不掩蓋 regression。
+- **證據邊界清楚**：已記錄的修復多為 unblinded（模型看過公開測試或答案），因此只證明流程可運作，不宣稱獨立的模型能力提升。
+- **外部案例**：包含 Exercism 練習（29 個上游測試）與一個真實第三方 bug（humanize）的歷史重現，皆固定版本、可離線驗證。
+- **進行中**：六題、獨立評分的 memory-vs-fresh-chat pilot 尚待外部評分者與私有測試，完成前不做版本能力宣稱。
+
 ## Quick start
 
 Requires Python 3.10+:
